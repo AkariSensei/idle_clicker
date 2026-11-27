@@ -1,0 +1,86 @@
+import type { StaffDefinition } from './types'
+
+export const STAFF: readonly StaffDefinition[] = [
+  {
+    id: 'stagiaire',
+    name: 'Stagiaire',
+    description: 'Tamponne lentement, mais avec beaucoup de bonne volonté.',
+    flavor: 'Non rémunéré. Très motivé. Pour l’instant.',
+    baseCost: 15,
+    baseProduction: 0.1,
+  },
+  {
+    id: 'titulaire',
+    name: 'Agent titulaire',
+    description: 'Un professionnel du tampon, garanti à vie.',
+    flavor: 'Pause café de 10 h 15 non négociable.',
+    baseCost: 100,
+    baseProduction: 1,
+  },
+  {
+    id: 'tamponneuse',
+    name: 'Tamponneuse mécanique',
+    description: 'Une machine à manivelle qui ne se plaint jamais.',
+    flavor: 'Brevet déposé en 1931. Toujours pas homologuée.',
+    baseCost: 1_100,
+    baseProduction: 8,
+  },
+  {
+    id: 'chef_de_bureau',
+    name: 'Chef de bureau',
+    description: 'Ne tamponne pas lui-même, mais fait tamponner beaucoup.',
+    flavor: 'Possède trois agrafeuses. Personne ne sait pourquoi.',
+    baseCost: 12_000,
+    baseProduction: 47,
+  },
+  {
+    id: 'tubes',
+    name: 'Réseau de tubes pneumatiques',
+    description: 'Les formulaires circulent seuls à travers le bâtiment.',
+    flavor: 'Un stagiaire y est resté coincé en 1987.',
+    baseCost: 130_000,
+    baseProduction: 260,
+  },
+  {
+    id: 'photocopieuse',
+    name: 'Photocopieuse vivante',
+    description: 'Elle copie, elle tamponne, elle ronronne.',
+    flavor: 'Ne pas la nourrir après minuit.',
+    baseCost: 1_400_000,
+    baseProduction: 1_400,
+  },
+  {
+    id: 'comite',
+    name: 'Comité de validation',
+    description: 'Douze membres votent chaque tampon à main levée.',
+    flavor: 'Quorum atteint depuis 1974.',
+    baseCost: 20_000_000,
+    baseProduction: 7_800,
+  },
+  {
+    id: 'sous_prefecture',
+    name: 'Sous-préfecture annexe',
+    description: 'Un bâtiment entier dédié à votre file d’attente.',
+    flavor: 'Ouverte du lundi au lundi.',
+    baseCost: 330_000_000,
+    baseProduction: 44_000,
+  },
+  {
+    id: 'ministere',
+    name: 'Ministère du Tampon',
+    description: 'Le tampon devient une politique publique.',
+    flavor: 'Le ministre n’a jamais été vu sans son encreur.',
+    baseCost: 5_100_000_000,
+    baseProduction: 260_000,
+  },
+  {
+    id: 'guichet_quantique',
+    name: 'Guichet quantique',
+    description: 'Le formulaire est à la fois validé et refusé, jusqu’à ce qu’on l’observe.',
+    flavor: 'Prenez un ticket. Ou ne le prenez pas. Les deux sont vrais.',
+    baseCost: 75_000_000_000,
+    baseProduction: 1_600_000,
+  },
+]
+
+export const STAFF_BY_ID: ReadonlyMap<string, StaffDefinition> = new Map(STAFF.map((staff) => [staff.id, staff]))

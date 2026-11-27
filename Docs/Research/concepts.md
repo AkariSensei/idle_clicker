@@ -1,14 +1,14 @@
 # Trois concepts — Phase 2
 
-Les trois concepts s'appuient sur les conclusions de `Research/tendance.md` : un concept d'une phrase lisible sur une miniature, un geste central tactile, une production visible à l'écran, une échelle qui explose, un mystère avec une vraie résolution, et un prestige qui change les règles.
+Les trois concepts s'appuient sur les conclusions de `tendance.md` : un concept d'une phrase lisible sur une miniature, un geste central tactile, une production visible à l'écran, une échelle qui explose, un mystère avec une vraie résolution, et un prestige qui change les règles.
 
-Les key arts sont dans `keyart/` (illustrations vectorielles faites main, voir la note Higgsfield dans `TOOLS.md`).
+Les key arts sont dans `concepts-keyart/` et `ArtDirection/keyart/` (illustrations vectorielles faites main, voir la note Higgsfield dans `Docs/TOOLS.md`).
 
 ---
 
 ## Concept A — TAMPON !
 
-![Key art TAMPON !](keyart/tampon_keyart.png)
+![Key art TAMPON !](../../ArtDirection/keyart/tampon_keyart_v0.png)
 
 **Pitch.** Tu es le dernier guichetier d'une administration sans fin : tamponne les formulaires d'une file d'attente qui ne s'arrête jamais, et qui devient de plus en plus étrange.
 
@@ -57,7 +57,7 @@ Un usager arrive au guichet et pose son formulaire. Un clic, c'est un coup de ta
 
 ## Concept B — BOULE DE NEIGE
 
-![Key art BOULE DE NEIGE](keyart/boule_de_neige_keyart.png)
+![Key art BOULE DE NEIGE](concepts-keyart/boule_de_neige_keyart.png)
 
 **Pitch.** Pousse une petite boule de neige du haut d'une montagne sans fin et regarde-la tout avaler, des sapins jusqu'aux planètes.
 
@@ -110,7 +110,7 @@ La boule dévale la pente toute seule (production passive). Un clic lui donne de
 
 ## Concept C — FRÉQUENCES
 
-![Key art FRÉQUENCES](keyart/frequences_keyart.png)
+![Key art FRÉQUENCES](concepts-keyart/frequences_keyart.png)
 
 **Pitch.** Une vieille radio dans une cabane isolée : tourne le bouton et capte des voix de plus en plus lointaines, jusqu'à recevoir un message qui ne devrait pas exister.
 
