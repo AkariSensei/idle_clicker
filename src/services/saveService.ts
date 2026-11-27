@@ -25,6 +25,39 @@ interface SaveFile {
 
 type SerializedState = Record<string, unknown>
 
+function createMemoryStorage(): StorageLike {
+  const data = new Map<string, string>()
+  return {
+    getItem: (key) => data.get(key) ?? null,
+    setItem: (key, value) => void data.set(key, value),
+    removeItem: (key) => void data.delete(key),
+  }
+}
+
+let browserStorage: StorageLike | null = null
+
+export function getBrowserStorage(): StorageLike {
+  if (browserStorage) return browserStorage
+  try {
+    const storage = window.localStorage
+    const probe = '__tampon_probe__'
+    storage.setItem(probe, probe)
+    storage.removeItem(probe)
+    browserStorage = storage
+  } catch {
+    browserStorage = createMemoryStorage()
+  }
+  return browserStorage
+}
+
+export function isPersistentStorageAvailable(): boolean {
+  try {
+    return getBrowserStorage() === window.localStorage
+  } catch {
+    return false
+  }
+}
+
 export type LoadResult =
   | { status: 'empty' }
   | { status: 'loaded'; state: GameState; source: 'main' | 'backup' }

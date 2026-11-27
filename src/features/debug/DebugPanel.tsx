@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useGameStore } from '../../stores/gameStore'
-import { clearSave } from '../../services/saveService'
+import { clearSave, getBrowserStorage } from '../../services/saveService'
 
 const TIME_SCALES = [1, 10, 100] as const
 
@@ -35,7 +35,7 @@ export function DebugPanel() {
     {
       label: 'Effacer la sauvegarde',
       run: () => {
-        clearSave(window.localStorage)
+        clearSave(getBrowserStorage())
         reset()
       },
     },

@@ -3,7 +3,7 @@ import { Modal } from '../../../components/Modal'
 import { useSettingsStore } from '../../../stores/settingsStore'
 import { useGameStore } from '../../../stores/gameStore'
 import { useNotificationStore } from '../../../stores/notificationStore'
-import { clearSave, exportSave, importSave } from '../../../services/saveService'
+import { clearSave, exportSave, getBrowserStorage, importSave } from '../../../services/saveService'
 
 function Toggle({ label, checked, onChange }: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
   return (
@@ -39,8 +39,8 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
   const [confirmReset, setConfirmReset] = useState(false)
 
   const toggleFullscreen = () => {
-    if (document.fullscreenElement) void document.exitFullscreen()
-    else void document.documentElement.requestFullscreen?.()
+    const request = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.()
+    request?.catch(() => notify({ kind: 'warning', title: 'Plein écran indisponible', body: 'Le navigateur a refusé le plein écran.' }))
   }
 
   const onExport = async () => {
@@ -66,7 +66,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
   }
 
   const onReset = () => {
-    clearSave(window.localStorage)
+    clearSave(getBrowserStorage())
     useGameStore.getState().reset()
     setConfirmReset(false)
     onClose()
